@@ -9,372 +9,571 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
 <style>
-/* ============================================================ BASE ============================================================ */
+/* ============================================================
+   BASE
+   ============================================================ */
 * { margin: 0; padding: 0; box-sizing: border-box; }
+
 :root {
-    --primary: #6C63FF; --primary-dark: #5A52E0; --dark: #1a1a2e;
-    --text: #333; --muted: #666; --bg-soft: #F8F9FC; --white: #fff;
-    --gradient: linear-gradient(135deg, #6C63FF 0%, #A88BFF 100%);
+    --primary: #6C63FF;
+    --primary-dark: #5A52E0;
+    --dark: #1a1a2e;
+    --text: #333;
+    --muted: #666;
+    --bg-soft: #F8F9FC;
+    --white: #fff;
 }
+
 html { scroll-behavior: smooth; }
+
 body {
-    font-family: 'Inter', sans-serif; color: var(--text);
-    background: var(--white); line-height: 1.6; overflow-x: hidden;
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.6;
 }
+
 a { text-decoration: none; color: inherit; }
-img { max-width: 100%; display: block; }
 
-/* ============================================================ NAVBAR ============================================================ */
+/* ============================================================
+   NAVBAR
+   ============================================================ */
 .navbar {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-    background: rgba(255,255,255,0.96); backdrop-filter: blur(12px);
-    box-shadow: 0 2px 20px rgba(0,0,0,0.06); transition: padding 0.2s;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
 }
+
 .nav-container {
-    max-width: 1200px; margin: 0 auto; padding: 14px 24px;
-    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
 }
-.nav-logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.2rem; color: var(--dark); }
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--dark);
+}
+
 .logo-mark { color: var(--primary); }
-.nav-links { list-style: none; display: flex; gap: 22px; flex-wrap: wrap; }
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
 .nav-links a {
-    font-size: 0.92rem; font-weight: 500; color: var(--muted);
-    padding: 6px 0; position: relative; transition: color 0.2s;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--muted);
+    padding: 6px 0;
+    position: relative;
+    transition: color 0.2s;
 }
-.nav-links a:hover, .nav-links a.active { color: var(--primary); }
+
+.nav-links a:hover,
+.nav-links a.active { color: var(--primary); }
+
 .nav-links a.active::after {
-    content: ''; position: absolute; bottom: -2px; left: 0; right: 0;
-    height: 2px; background: var(--primary); border-radius: 2px;
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0; right: 0;
+    height: 2px;
+    background: var(--primary);
+    border-radius: 2px;
 }
+
 .nav-cta {
-    background: var(--primary); color: #fff; padding: 9px 20px;
-    border-radius: 30px; font-size: 0.88rem; font-weight: 600;
-    transition: all 0.2s; white-space: nowrap;
-}
-.nav-cta:hover { background: var(--primary-dark); transform: translateY(-1px); }
-
-/* Mobile hamburger */
-.hamburger {
-    display: none; background: none; border: none; font-size: 1.4rem;
-    color: var(--dark); cursor: pointer; padding: 4px;
-}
-@media (max-width: 900px) {
-    .hamburger { display: block; }
-    .nav-links {
-        position: fixed; top: 65px; left: 0; right: 0;
-        background: #fff; flex-direction: column; padding: 20px;
-        gap: 6px; box-shadow: 0 10px 20px rgba(0,0,0,0.08);
-        transform: translateY(-150%); transition: transform 0.3s ease;
-    }
-    .nav-links.open { transform: translateY(0); }
-    .nav-links a { padding: 10px 0; font-size: 1rem; }
-    .nav-cta { display: none; }
+    background: var(--primary);
+    color: #fff;
+    padding: 9px 20px;
+    border-radius: 30px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: background 0.2s;
+    white-space: nowrap;
 }
 
-/* ============================================================ PAGE SYSTEM ============================================================ */
-.page { display: none; min-height: 100vh; padding-top: 80px; }
-.page.active { display: block; animation: fadeIn 0.4s ease; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.nav-cta:hover { background: var(--primary-dark); }
 
-/* ============================================================ LAYOUT ============================================================ */
-.section-container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-.section { padding: 60px 0 90px; }
-.section-header { text-align: center; margin-bottom: 50px; }
+/* ============================================================
+   PAGE SYSTEM
+   ============================================================ */
+.page {
+    display: none;
+    min-height: 100vh;
+    padding-top: 80px;
+}
+
+.page.active {
+    display: block;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   LAYOUT HELPERS
+   ============================================================ */
+.section-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.section {
+    padding: 60px 0 90px;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
 .section-tag {
-    display: inline-block; background: rgba(108,99,255,0.1); color: var(--primary);
-    padding: 6px 16px; border-radius: 20px; font-size: 0.8rem;
-    font-weight: 600; letter-spacing: 0.5px; margin-bottom: 14px;
+    display: inline-block;
+    background: rgba(108,99,255,0.1);
+    color: var(--primary);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
 }
+
 .section-header h2 {
-    font-family: 'Playfair Display', serif; font-size: 2.2rem;
-    color: var(--dark); margin-bottom: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: var(--dark);
+    margin-bottom: 10px;
 }
-.section-header p { color: var(--muted); max-width: 600px; margin: 0 auto; }
+
+.section-header p {
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
 .sub-section-title {
-    font-size: 1.4rem; font-weight: 700; color: var(--dark);
-    margin: 10px 0 24px; display: flex; align-items: center; gap: 10px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin: 10px 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
+
 .sub-section-title i { color: var(--primary); }
 
-/* ============================================================ HERO ============================================================ */
+/* ============================================================
+   HERO
+   ============================================================ */
 .hero {
     background: linear-gradient(135deg, #F8F9FC 0%, #EEF0FF 100%);
-    padding: 40px 0 70px; position: relative; overflow: hidden;
+    padding: 40px 0 70px;
 }
-.hero::before {
-    content: ''; position: absolute; top: -100px; right: -100px;
-    width: 400px; height: 400px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(108,99,255,0.15), transparent);
-    pointer-events: none;
-}
+
 .hero-container {
-    max-width: 1200px; margin: 0 auto; padding: 0 24px;
-    display: grid; grid-template-columns: 340px 1fr; gap: 60px;
-    align-items: center; position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 60px;
+    align-items: center;
 }
+
 .hero-image { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+
 .image-frame {
-    position: relative; width: 280px; height: 280px;
-    border-radius: 50%; overflow: hidden;
+    position: relative;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    overflow: hidden;
     box-shadow: 0 20px 50px rgba(108,99,255,0.25);
 }
+
 .profile-photo { width: 100%; height: 100%; object-fit: cover; }
+
 .image-ring {
-    position: absolute; inset: -6px; border: 3px dashed var(--primary);
-    border-radius: 50%; animation: spin 20s linear infinite; pointer-events: none;
+    position: absolute;
+    inset: -6px;
+    border: 3px dashed var(--primary);
+    border-radius: 50%;
+    animation: spin 20s linear infinite;
+    pointer-events: none;
 }
+
 @keyframes spin { to { transform: rotate(360deg); } }
+
 .image-badges { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+
 .badge-img {
-    background: #fff; padding: 8px 14px; border-radius: 30px;
-    font-size: 0.78rem; font-weight: 600; color: var(--dark);
+    background: #fff;
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--dark);
     box-shadow: 0 4px 14px rgba(0,0,0,0.06);
-    display: flex; align-items: center; gap: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
+
 .badge-img i { color: var(--primary); }
+
 .greeting { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
 .greeting-line { width: 36px; height: 2px; background: var(--primary); }
 .greeting-text { font-size: 0.9rem; font-weight: 600; color: var(--primary); }
+
 .hero-name {
-    font-family: 'Playfair Display', serif; font-size: 2.8rem;
-    line-height: 1.1; color: var(--dark); margin-bottom: 12px;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    line-height: 1.1;
+    color: var(--dark);
+    margin-bottom: 12px;
 }
-.hero-title { font-size: 1.25rem; font-weight: 600; color: var(--muted); margin-bottom: 20px; min-height: 2em; }
+
+.hero-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
 .highlight { color: var(--primary); }
-.cursor {
-    display: inline-block; width: 2px; height: 1em;
-    background: var(--primary); margin-left: 2px;
-    animation: blink 0.8s infinite;
+
+.hero-description {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 28px;
 }
-@keyframes blink { 50% { opacity: 0; } }
-.hero-description { color: var(--muted); font-size: 0.95rem; margin-bottom: 28px; }
+
 .hero-description strong { color: var(--dark); }
-.hero-stats { display: flex; gap: 30px; margin-bottom: 28px; flex-wrap: wrap; }
+
+.hero-stats {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+}
+
 .stat { display: flex; flex-direction: column; }
 .stat-number { font-size: 1.8rem; font-weight: 800; color: var(--primary); }
 .stat-label { font-size: 0.75rem; color: var(--muted); font-weight: 500; }
-.hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
-.btn-primary, .btn-secondary, .btn-outline {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 11px 22px; border-radius: 30px;
-    font-size: 0.88rem; font-weight: 600; transition: all 0.2s;
+
+.hero-cta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 26px;
 }
-.btn-primary { background: var(--primary); color: #fff; }
-.btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
-.btn-secondary { background: var(--dark); color: #fff; }
-.btn-secondary:hover { background: #000; transform: translateY(-2px); }
-.btn-outline { border: 2px solid var(--primary); color: var(--primary); }
-.btn-outline:hover { background: var(--primary); color: #fff; }
-.hero-social { display: flex; gap: 14px; }
-.hero-social a {
-    width: 40px; height: 40px; border-radius: 50%; background: #fff;
-    display: flex; align-items: center; justify-content: center;
-    color: var(--muted); box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+
+.btn-primary, .btn-secondary, .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border-radius: 30px;
+    font-size: 0.88rem;
+    font-weight: 600;
     transition: all 0.2s;
 }
+
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+.btn-secondary { background: var(--dark); color: #fff; }
+.btn-secondary:hover { background: #000; transform: translateY(-2px); }
+
+.btn-outline { border: 2px solid var(--primary); color: var(--primary); }
+.btn-outline:hover { background: var(--primary); color: #fff; }
+
+.hero-social { display: flex; gap: 14px; }
+
+.hero-social a {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    transition: all 0.2s;
+}
+
 .hero-social a:hover { background: var(--primary); color: #fff; transform: translateY(-3px); }
 
-/* ============================================================ ABOUT ============================================================ */
-.about-content { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: start; }
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.about-content {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
 .about-text p { margin-bottom: 16px; color: var(--muted); }
 .about-text strong { color: var(--dark); }
-.about-skills { background: var(--bg-soft); padding: 26px; border-radius: 16px; }
-.about-skills h4 { margin-bottom: 16px; color: var(--dark); font-size: 1.05rem; }
-.skills-grid { display: flex; flex-wrap: wrap; gap: 8px; }
-.skill-tag {
-    background: #fff; padding: 6px 14px; border-radius: 20px;
-    font-size: 0.8rem; font-weight: 500; color: var(--dark);
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-.skill-tag:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(108,99,255,0.2); }
 
-/* ============================================================ CARDS (Research / Projects) ============================================================ */
+.about-skills {
+    background: var(--bg-soft);
+    padding: 26px;
+    border-radius: 16px;
+}
+
+.about-skills h4 { margin-bottom: 16px; color: var(--dark); font-size: 1.05rem; }
+
+.skills-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.skill-tag {
+    background: #fff;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--dark);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* ============================================================
+   RESEARCH CARDS (used for research + projects)
+   ============================================================ */
 .research-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: 22px;
 }
+
 .research-card {
-    background: #fff; padding: 24px; border-radius: 16px;
+    background: #fff;
+    padding: 24px;
+    border-radius: 16px;
     box-shadow: 0 4px 18px rgba(0,0,0,0.06);
     border: 1px solid rgba(0,0,0,0.04);
     transition: transform 0.25s, box-shadow 0.25s;
-    display: flex; flex-direction: column;
+    display: flex;
+    flex-direction: column;
 }
-.research-card:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(108,99,255,0.15); }
+
+.research-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(108,99,255,0.15);
+}
+
 .card-icon {
-    width: 46px; height: 46px; border-radius: 12px;
-    background: rgba(108,99,255,0.1); color: var(--primary);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.15rem; margin-bottom: 14px;
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    background: rgba(108,99,255,0.1);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    margin-bottom: 14px;
 }
+
 .research-card h3 { font-size: 1.02rem; color: var(--dark); margin-bottom: 8px; }
 .research-card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; flex-grow: 1; }
+
 .project-link {
-    display: inline-flex; align-items: center; gap: 6px;
-    font-size: 0.78rem; font-weight: 600; color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--primary);
 }
+
 .project-link:hover { color: var(--primary-dark); }
-.project-link.disabled { color: var(--muted); cursor: default; }
 
-/* Search box */
-.search-box {
-    display: flex; align-items: center; gap: 10px;
-    max-width: 460px; margin: 0 auto 30px;
-    background: #fff; border-radius: 30px; padding: 10px 20px;
-    box-shadow: 0 4px 18px rgba(0,0,0,0.06);
-    border: 1px solid rgba(0,0,0,0.04);
-}
-.search-box i { color: var(--muted); }
-.search-box input {
-    border: none; outline: none; flex: 1;
-    font-family: inherit; font-size: 0.92rem;
-    background: transparent; color: var(--dark);
-}
-
-/* ============================================================ ACTIVITY / GALLERY ============================================================ */
-.filter-bar {
-    display: flex; justify-content: center; gap: 10px;
-    margin-bottom: 30px; flex-wrap: wrap;
-}
-.filter-btn {
-    background: #fff; border: 1px solid rgba(0,0,0,0.08);
-    padding: 8px 18px; border-radius: 30px;
-    font-family: inherit; font-size: 0.85rem; font-weight: 600;
-    color: var(--muted); cursor: pointer; transition: all 0.2s;
-}
-.filter-btn:hover { color: var(--primary); border-color: var(--primary); }
-.filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
+/* ============================================================
+   ACTIVITY GALLERY
+   ============================================================ */
 .activity-gallery {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 18px;
 }
+
 .activity-item {
-    background: #fff; border-radius: 14px; overflow: hidden;
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
     box-shadow: 0 4px 14px rgba(0,0,0,0.06);
-    cursor: pointer; transition: transform 0.25s, box-shadow 0.25s;
-    display: flex; flex-direction: column;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    display: flex;
+    flex-direction: column;
 }
-.activity-item:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0,0,0,0.12); }
-.activity-item.hidden { display: none; }
+
+.activity-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+}
+
 .activity-item img {
-    width: 100%; height: 160px; object-fit: cover;
-    display: block; background: #f0f0f0; transition: transform 0.4s;
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+    background: #f0f0f0;
 }
-.activity-item:hover img { transform: scale(1.06); }
+
 .activity-caption {
-    padding: 10px 12px; font-size: 0.82rem;
-    font-weight: 600; color: #333; text-align: center; line-height: 1.3;
+    padding: 10px 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #333;
+    text-align: center;
+    line-height: 1.3;
 }
 
-/* ============================================================ LIGHTBOX ============================================================ */
-.lightbox {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.92);
-    z-index: 9999; display: none; align-items: center; justify-content: center;
-    padding: 20px;
-}
-.lightbox.open { display: flex; }
-.lightbox img {
-    max-width: 92vw; max-height: 88vh;
-    object-fit: contain; border-radius: 10px;
-    animation: zoomIn 0.3s ease;
-}
-@keyframes zoomIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-.lb-close, .lb-prev, .lb-next {
-    position: absolute; background: rgba(255,255,255,0.1);
-    border: none; color: #fff; font-size: 1.5rem;
-    width: 48px; height: 48px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; transition: background 0.2s;
-}
-.lb-close { top: 20px; right: 20px; }
-.lb-prev { left: 20px; top: 50%; transform: translateY(-50%); }
-.lb-next { right: 20px; top: 50%; transform: translateY(-50%); }
-.lb-close:hover, .lb-prev:hover, .lb-next:hover { background: rgba(255,255,255,0.25); }
-.lb-caption {
-    position: absolute; bottom: 20px; left: 0; right: 0;
-    text-align: center; color: #fff; font-size: 0.9rem;
-    padding: 0 60px;
-}
-
-/* ============================================================ BLOG ============================================================ */
+/* ============================================================
+   BLOG
+   ============================================================ */
 .blog-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 22px;
 }
+
 .blog-card {
-    background: #fff; padding: 24px; border-radius: 16px;
+    background: #fff;
+    padding: 24px;
+    border-radius: 16px;
     box-shadow: 0 4px 18px rgba(0,0,0,0.06);
     transition: transform 0.25s;
 }
+
 .blog-card:hover { transform: translateY(-4px); }
-.blog-date { font-size: 0.75rem; font-weight: 600; color: var(--primary); margin-bottom: 10px; }
+
+.blog-date {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
 .blog-card h3 { font-size: 1.02rem; color: var(--dark); margin-bottom: 10px; }
 .blog-card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
-.blog-readmore { font-size: 0.82rem; font-weight: 600; color: var(--primary); }
 
-/* ============================================================ CONTACT ============================================================ */
-.contact-content { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
-.contact-info { display: flex; flex-direction: column; gap: 16px; }
-.contact-item {
-    display: flex; align-items: center; gap: 14px;
-    background: var(--bg-soft); padding: 16px 20px;
-    border-radius: 14px; font-size: 0.92rem; color: var(--dark);
+.blog-readmore {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--primary);
 }
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.contact-info { display: flex; flex-direction: column; gap: 16px; }
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--bg-soft);
+    padding: 16px 20px;
+    border-radius: 14px;
+    font-size: 0.92rem;
+    color: var(--dark);
+}
+
 .contact-item i { color: var(--primary); font-size: 1.1rem; width: 22px; text-align: center; }
+
 .contact-social-links { display: flex; flex-direction: column; gap: 12px; }
+
 .social-link {
-    display: flex; align-items: center; gap: 12px;
-    background: #fff; border: 1px solid rgba(0,0,0,0.08);
-    padding: 14px 20px; border-radius: 14px;
-    font-size: 0.9rem; font-weight: 500; color: var(--dark);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.08);
+    padding: 14px 20px;
+    border-radius: 14px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--dark);
     transition: all 0.2s;
 }
+
 .social-link i { color: var(--primary); font-size: 1.05rem; width: 22px; text-align: center; }
-.social-link:hover { background: var(--primary); color: #fff; transform: translateX(4px); }
+
+.social-link:hover {
+    background: var(--primary);
+    color: #fff;
+    transform: translateX(4px);
+}
+
 .social-link:hover i { color: #fff; }
 
-/* ============================================================ SCROLL REVEAL ============================================================ */
-.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
-.reveal.visible { opacity: 1; transform: translateY(0); }
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+    background: var(--dark);
+    color: #ccc;
+    padding: 30px 0;
+    text-align: center;
+}
 
-/* ============================================================ FOOTER ============================================================ */
-footer { background: var(--dark); color: #ccc; padding: 30px 0; text-align: center; }
 .footer-container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
 .footer-container p { font-size: 0.85rem; margin-bottom: 6px; }
 .footer-container i { color: #ff4d6d; }
 .footer-tagline { color: #888; font-size: 0.78rem; }
 
-/* ============================================================ BACK TO TOP ============================================================ */
-.back-top {
-    position: fixed; bottom: 24px; right: 24px;
-    width: 46px; height: 46px; border-radius: 50%;
-    background: var(--primary); color: #fff; border: none;
-    font-size: 1.1rem; cursor: pointer; box-shadow: 0 6px 20px rgba(108,99,255,0.4);
-    opacity: 0; pointer-events: none; transition: all 0.3s; z-index: 500;
-}
-.back-top.show { opacity: 1; pointer-events: auto; }
-.back-top:hover { background: var(--primary-dark); transform: translateY(-3px); }
-
-/* ============================================================ RESPONSIVE ============================================================ */
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
 @media (max-width: 900px) {
-    .hero-container { grid-template-columns: 1fr; text-align: center; gap: 30px; }
+    .hero-container { grid-template-columns: 1fr; text-align: center; }
     .hero-image { order: -1; }
     .hero-stats, .hero-cta, .hero-social { justify-content: center; }
     .greeting { justify-content: center; }
     .hero-name { font-size: 2.1rem; }
     .about-content { grid-template-columns: 1fr; }
     .contact-content { grid-template-columns: 1fr; }
-    .section-header h2 { font-size: 1.7rem; }
+    .nav-links { display: none; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- ============================================================ NAVBAR ============================================================ -->
+<!-- ============================================================
+     NAVBAR
+     ============================================================ -->
 <nav class="navbar">
     <div class="nav-container">
         <a href="#" class="nav-logo" data-page="home">
@@ -382,11 +581,7 @@ footer { background: var(--dark); color: #ccc; padding: 30px 0; text-align: cent
             <span class="logo-text">Afrin</span>
         </a>
 
-        <button class="hamburger" id="hamburger" aria-label="Menu">
-            <i class="fas fa-bars"></i>
-        </button>
-
-        <ul class="nav-links" id="navLinks">
+        <ul class="nav-links">
             <li><a href="#" data-page="home" class="active">Home</a></li>
             <li><a href="#" data-page="about">About</a></li>
             <li><a href="#" data-page="research">Research &amp; Projects</a></li>
@@ -400,18 +595,26 @@ footer { background: var(--dark); color: #ccc; padding: 30px 0; text-align: cent
 </nav>
 
 
-<!-- ============================================================ HOME ============================================================ -->
+<!-- ============================================================
+     PAGE: HOME
+     ============================================================ -->
 <section id="page-home" class="page active">
     <div class="hero">
         <div class="hero-container">
+
             <div class="hero-image">
                 <div class="image-frame">
                     <img src="https://raw.githubusercontent.com/afrin2326/E-portal-/main/e-portal%20(3).jpeg" alt="Mst Afrin Binte Amin" class="profile-photo" />
                     <div class="image-ring"></div>
                 </div>
+
                 <div class="image-badges">
-                    <span class="badge-img"><i class="fas fa-file-alt"></i> 5+ Papers Submitted/Under Review</span>
-                    <span class="badge-img"><i class="fas fa-microscope"></i> Active Researcher</span>
+                    <span class="badge-img">
+                        <i class="fas fa-file-alt"></i> 5+ Papers Submitted/Under Review
+                    </span>
+                    <span class="badge-img">
+                        <i class="fas fa-microscope"></i> Active Researcher
+                    </span>
                 </div>
             </div>
 
@@ -420,10 +623,13 @@ footer { background: var(--dark); color: #ccc; padding: 30px 0; text-align: cent
                     <span class="greeting-line"></span>
                     <span class="greeting-text">Hello, I'm</span>
                 </div>
+
                 <h1 class="hero-name">Mst Afrin Binte Amin</h1>
+
                 <h2 class="hero-title">
-                    <span class="highlight">AI/ML</span> <span id="typed"></span><span class="cursor"></span>
+                    <span class="highlight">AI/ML</span> Enthusiast &amp; Aspiring Researcher
                 </h2>
+
                 <p class="hero-description">
                     I am a <strong>passionate Machine Learning enthusiast</strong> with a strong academic
                     background in <strong>Data Science, Deep Learning, and Natural Language Processing</strong>.
@@ -434,148 +640,789 @@ footer { background: var(--dark); color: #ccc; padding: 30px 0; text-align: cent
                     <strong>learn, contribute, and grow</strong> in a dynamic environment where I can apply my
                     knowledge to build <strong>real-world, scalable AI systems</strong> that create tangible impact.
                 </p>
+
                 <div class="hero-stats">
-                    <div class="stat"><span class="stat-number">5+</span><span class="stat-label">Papers Submitted</span></div>
-                    <div class="stat"><span class="stat-number">1+</span><span class="stat-label">Years Research</span></div>
-                    <div class="stat"><span class="stat-number">40+</span><span class="stat-label">Projects Built</span></div>
+                    <div class="stat">
+                        <span class="stat-number">5+</span>
+                        <span class="stat-label">Papers Submitted</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">1+</span>
+                        <span class="stat-label">Years Research</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">40+</span>
+                        <span class="stat-label">Projects Built</span>
+                    </div>
                 </div>
+
                 <div class="hero-cta">
-                    <a href="#" data-page="research" class="btn-primary"><i class="fas fa-graduation-cap"></i> View Research</a>
-                    <a href="#" data-page="contact" class="btn-secondary"><i class="fas fa-paper-plane"></i> Contact Me</a>
-                    <a href="https://github.com/afrin2326/E-portal-/raw/main/Afrin_Binte_Amin_CV.pdf" class="btn-outline" download="Afrin_Binte_Amin_CV.pdf">
+                    <a href="#" data-page="research" class="btn-primary">
+                        <i class="fas fa-graduation-cap"></i> View Research
+                    </a>
+                    <a href="#" data-page="contact" class="btn-secondary">
+                        <i class="fas fa-paper-plane"></i> Contact Me
+                    </a>
+                    <a href="https://github.com/afrin2326/E-portal-/raw/main/Afrin_Binte_Amin_CV.pdf"
+                       class="btn-outline" download="Afrin_Binte_Amin_CV.pdf">
                         <i class="fas fa-file-pdf"></i> Download CV/Resume
                     </a>
                 </div>
+
                 <div class="hero-social">
-                    <a href="https://github.com/afrin2326" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/afrin-binte-amin-48a52b417" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="https://huggingface.co/afrin23" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face"><i class="fas fa-robot"></i></a>
-                    <a href="https://www.kaggle.com/afrinbinteamin" target="_blank" rel="noopener noreferrer" aria-label="Kaggle"><i class="fab fa-kaggle"></i></a>
-                    <a href="mailto:afrinbinteamin23@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    <a href="https://github.com/afrin2326" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/afrin-binte-amin-48a52b417" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://huggingface.co/afrin23" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face">
+                        <i class="fas fa-robot"></i>
+                    </a>
+                    <a href="https://www.kaggle.com/afrinbinteamin" target="_blank" rel="noopener noreferrer" aria-label="Kaggle">
+                        <i class="fab fa-kaggle"></i>
+                    </a>
+                    <a href="mailto:afrinbinteamin23@gmail.com" aria-label="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
                 </div>
             </div>
+
         </div>
     </div>
 </section>
 
 
-<!-- ============================================================ ABOUT ============================================================ -->
+<!-- ============================================================
+     PAGE: ABOUT
+     ============================================================ -->
 <section id="page-about" class="page">
     <div class="section about">
         <div class="section-container">
+
             <div class="section-header">
                 <span class="section-tag">About Me</span>
                 <h2>Aspiring Researcher &amp; ML Enthusiast</h2>
                 <p>Fresh graduate with a passion for AI, NLP, and building intelligent systems</p>
             </div>
+
             <div class="about-content">
                 <div class="about-text">
-                    <p>I recently completed my graduation with a strong focus on <strong>Machine Learning, Deep Learning, and Natural Language Processing</strong>. My academic journey has equipped me with a solid theoretical foundation and hands-on experience in building predictive models, fine-tuning transformers, and analyzing complex datasets.</p>
-                    <p>Beyond academia, I have developed a keen interest in <strong>software engineering</strong>, particularly in <strong>Java and Spring Boot</strong>. I believe that the future of AI lies in its deployment—so I am actively learning how to build <strong>production-grade, scalable systems</strong> that bridge the gap between research and real-world applications.</p>
-                    <p>I am now looking forward to <strong>entry-level opportunities</strong> where I can contribute to impactful projects while continuing to grow as a researcher and engineer.</p>
+                    <p>
+                        I recently completed my graduation with a strong focus on
+                        <strong>Machine Learning, Deep Learning, and Natural Language Processing</strong>.
+                        My academic journey has equipped me with a solid theoretical foundation and
+                        hands-on experience in building predictive models, fine-tuning transformers,
+                        and analyzing complex datasets.
+                    </p>
+                    <p>
+                        Beyond academia, I have developed a keen interest in <strong>software engineering</strong>,
+                        particularly in <strong>Java and Spring Boot</strong>. I believe that the future of AI
+                        lies in its deployment—so I am actively learning how to build
+                        <strong>production-grade, scalable systems</strong> that bridge the gap between
+                        research and real-world applications.
+                    </p>
+                    <p>
+                        I am now looking forward to <strong>entry-level opportunities</strong> where I can
+                        contribute to impactful projects while continuing to grow as a researcher and engineer.
+                    </p>
                 </div>
+
                 <div class="about-skills">
                     <h4>Core Competencies</h4>
-                    <div class="skills-grid" id="skillsGrid"></div>
+                    <div class="skills-grid">
+                        <span class="skill-tag">Machine Learning</span>
+                        <span class="skill-tag">Deep Learning</span>
+                        <span class="skill-tag">NLP</span>
+                        <span class="skill-tag">Data Science</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">TensorFlow</span>
+                        <span class="skill-tag">PyTorch</span>
+                        <span class="skill-tag">Transformers</span>
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">Spring Boot</span>
+                        <span class="skill-tag">REST APIs</span>
+                        <span class="skill-tag">SQL</span>
+                    </div>
                 </div>
             </div>
+
         </div>
     </div>
 </section>
 
 
-<!-- ============================================================ RESEARCH & PROJECTS ============================================================ -->
+<!-- ============================================================
+     PAGE: RESEARCH & PROJECTS
+     ============================================================ -->
 <section id="page-research" class="page">
     <div class="section research">
         <div class="section-container">
+
             <div class="section-header">
                 <span class="section-tag">Research &amp; Projects</span>
                 <h2>Research &amp; Projects</h2>
                 <p>Academic inquiry and hands-on engineering work</p>
             </div>
 
-            <h3 class="sub-section-title"><i class="fas fa-laptop-code"></i> Projects</h3>
+            <!-- PART 1: PROJECTS -->
+            <h3 class="sub-section-title">
+                <i class="fas fa-laptop-code"></i> Projects
+            </h3>
 
-            <div class="search-box">
-                <i class="fas fa-search"></i>
-                <input type="text" id="projectSearch" placeholder="Search projects..." />
+            <div class="research-grid" style="margin-bottom: 60px;">
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fab fa-java"></i></div>
+                    <h3>Core Java</h3>
+                    <p>Core Java practice and foundational Java programs.</p>
+                    <a href="https://github.com/afrin2326/Core-Java" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fab fa-java"></i></div>
+                    <h3>Advance Java</h3>
+                    <p>Advanced Java concepts, servlets, and enterprise patterns.</p>
+                    <a href="https://github.com/afrin2326/Advance-Java" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-database"></i></div>
+                    <h3>SQL</h3>
+                    <p>SQL queries, database design, and schema practice.</p>
+                    <a href="https://github.com/afrin2326/SQL" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-brain"></i></div>
+                    <h3>Machine Learning Code</h3>
+                    <p>Machine learning algorithms and experiments.</p>
+                    <a href="https://github.com/afrin2326/Machine-Learning-code" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Statistics</h3>
+                    <p>Statistical analysis and data exploration notebooks.</p>
+                    <a href="https://github.com/afrin2326/Statistics" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-stethoscope"></i></div>
+                    <h3>MedVQA-Bangla using NLP</h3>
+                    <p>Medical Visual Question Answering system for Bangla language.</p>
+                    <a href="https://github.com/afrin2326/MedVQA-Bangla-using-NLP" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-school"></i></div>
+                    <h3>Education CRM Project</h3>
+                    <p>CRM system for educational institutions with student management.</p>
+                    <a href="https://github.com/afrin2326/Education-CRM-Project" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-store"></i></div>
+                    <h3>GramDorpon-AI</h3>
+                    <p>Platform for showcasing and promoting rural handicrafts.</p>
+                    <a href="https://github.com/afrin2326/GramDorpon-AI" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-paw"></i></div>
+                    <h3>Animal Rescue and Aid Platform</h3>
+                    <p>Platform for reporting and coordinating animal rescue efforts.</p>
+                    <a href="https://github.com/afrin2326/Animal-Rescue-and-Aid-Platform-" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-newspaper"></i></div>
+                    <h3>Analysis of World News Articles</h3>
+                    <p>NLP-based analysis of global news articles.</p>
+                    <a href="https://github.com/afrin2326/Analysis-of-World-News-Articles" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-spider"></i></div>
+                    <h3>Scrapping Varsity Central Portal</h3>
+                    <p>Web scraping pipeline for a centralized university portal.</p>
+                    <a href="https://github.com/afrin2326/Scrapping-Varsity-Central-Portal" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-book"></i></div>
+                    <h3>Online Book Library System</h3>
+                    <p>Online library management system for book lending.</p>
+                    <a href="https://github.com/afrin2326/OnlineBookLibrarySystem" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-microchip"></i></div>
+                    <h3>IOT</h3>
+                    <p>IoT-based project implementations and experiments.</p>
+                    <a href="https://github.com/afrin2326/IOT" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-user-shield"></i></div>
+                    <h3>ProbashiShield</h3>
+                    <p>AI-powered detection framework for expatriate welfare.</p>
+                    <a href="https://github.com/afrin2326/ProbashiShield__A_Framework_for_AI_Powered_Detection" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fab fa-github"></i></div>
+                    <h3>GitHub Profile</h3>
+                    <p>Personal GitHub profile repository.</p>
+                    <a href="https://github.com/afrin2326/afrin2326" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-id-card"></i></div>
+                    <h3>E-Portal</h3>
+                    <p>Electronic portal system for campus management.</p>
+                    <a href="https://github.com/afrin2326/E-portal-" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-cloud-sun"></i></div>
+                    <h3>Climate Data Analysis</h3>
+                    <p>Climate data analysis and visualization.</p>
+                    <a href="https://github.com/afrin2326/Climate-Data-Analysis" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-network-wired"></i></div>
+                    <h3>Deep Learning Code</h3>
+                    <p>Deep learning model implementations and experiments.</p>
+                    <a href="https://github.com/afrin2326/Deep-Learning-code" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-leaf"></i></div>
+                    <h3>Spring Framework Practice</h3>
+                    <p>Spring Framework practice and small demos.</p>
+                    <a href="https://github.com/afrin2326/Spring-Framework-Practice" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-leaf"></i></div>
+                    <h3>Spring Boot Practice</h3>
+                    <p>Spring Boot practice project with REST endpoints.</p>
+                    <a href="https://github.com/afrin2326/Spring-Boot-Practice" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-plug"></i></div>
+                    <h3>Spring Boot JDBC Practice</h3>
+                    <p>JDBC integration practice in Spring Boot.</p>
+                    <a href="https://github.com/afrin2326/Spring-Boot-JDBC-Practice" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-database"></i></div>
+                    <h3>Spring Boot Data JPA</h3>
+                    <p>Data JPA practice with entity relationships.</p>
+                    <a href="https://github.com/afrin2326/Spring-Boot-Data-JPA" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-file-code"></i></div>
+                    <h3>Spring Boot Thymeleaf</h3>
+                    <p>Server-side rendering with Thymeleaf in Spring Boot.</p>
+                    <a href="https://github.com/afrin2326/Spring-Boot-Thymeleaf" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-lock"></i></div>
+                    <h3>Spring Boot Security</h3>
+                    <p>Authentication and authorization with Spring Security.</p>
+                    <a href="https://github.com/afrin2326/Spring-Boot-Security" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-cubes"></i></div>
+                    <h3>Spring Boot Microservices</h3>
+                    <p>Microservices architecture practice with Spring Boot.</p>
+                    <a href="https://github.com/afrin2326/Spring-Boot-Microservices" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-leaf"></i></div>
+                    <h3>TeaGuardian-AI</h3>
+                    <p>AI-powered tea leaf quality detection and classification.</p>
+                    <a href="https://github.com/afrin2326/TeaGuardian-AI" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-language"></i></div>
+                    <h3>Bangla Sentiment Pro</h3>
+                    <p>Sentiment analysis toolkit for Bangla text.</p>
+                    <a href="https://github.com/afrin2326/Bangla-Sentiment-Pro" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-project-diagram"></i></div>
+                    <h3>Bangla Relation Extraction System</h3>
+                    <p>NLP system for extracting relationships from Bangla text.</p>
+                    <a href="https://github.com/afrin2326/Bangla-Relation-Extraction-System" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-recycle"></i></div>
+                    <h3>Electronic Waste Tracker</h3>
+                    <p>Tracking and managing electronic waste recycling.</p>
+                    <a href="https://github.com/afrin2326/Electronic-Waste-Tracker" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-sitemap"></i></div>
+                    <h3>Data Structures &amp; Algorithms</h3>
+                    <p>Data structures and algorithms practice.</p>
+                    <a href="https://github.com/afrin2326/Data-Structures-Algorithms" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-comment-dots"></i></div>
+                    <h3>Natural Language Processing Code</h3>
+                    <p>NLP algorithms and practice notebooks.</p>
+                    <a href="https://github.com/afrin2326/Natural-Language-Processing-code" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>FastAPI Code</h3>
+                    <p>FastAPI practice and API demos.</p>
+                    <a href="https://github.com/afrin2326/FastAPI-code" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-fire"></i></div>
+                    <h3>PyTorch Deep Learning Practice</h3>
+                    <p>PyTorch deep learning experiments and practice.</p>
+                    <a href="https://github.com/afrin2326/PyTorch-Deep-Learning-Practice" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-file-alt"></i></div>
+                    <h3>LaTeX Research Documentation</h3>
+                    <p>Research documentation templates in LaTeX.</p>
+                    <a href="https://github.com/afrin2326/LaTeX-Research-Documentation" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-gavel"></i></div>
+                    <h3>Legal Contract Validator</h3>
+                    <p>Validation system for legal documents using NLP.</p>
+                    <a href="https://github.com/afrin2326/Legal-Contract-Validator" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fab fa-python"></i></div>
+                    <h3>Python Programming Practice</h3>
+                    <p>Python programming practice and exercises.</p>
+                    <a href="https://github.com/afrin2326/Python-Programming-Practice" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-virus"></i></div>
+                    <h3>Dengue Fever Prediction System</h3>
+                    <p>ML-based prediction system for dengue outbreaks.</p>
+                    <a href="https://github.com/afrin2326/Dengue-Fever-Prediction-System" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
+                <div class="research-card">
+                    <div class="card-icon"><i class="fas fa-utensils"></i></div>
+                    <h3>Smart Food Shelf Life Tracker</h3>
+                    <p>AI system for predicting and tracking food shelf life.</p>
+                    <a href="https://github.com/afrin2326/Smart-Food-Shelf-Life-Tracker" class="project-link" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-link"></i> Source Code
+                    </a>
+                </div>
+
             </div>
 
-            <div class="research-grid" id="projectsGrid" style="margin-bottom: 60px;"></div>
+            <!-- PART 2: RESEARCH -->
+            <h3 class="sub-section-title">
+                <i class="fas fa-flask"></i> Research
+            </h3>
 
-            <h3 class="sub-section-title"><i class="fas fa-flask"></i> Research</h3>
-            <div class="research-grid" id="researchGrid"></div>
+            <div class="research-grid">
+                <div class="research-card" style="opacity:0.7;">
+                    <div class="card-icon"><i class="fas fa-hourglass-half"></i></div>
+                    <h3>Research Coming Soon</h3>
+                    <p>Research publications and ongoing work will be listed here shortly.</p>
+                </div>
+            </div>
+
         </div>
     </div>
 </section>
 
 
-<!-- ============================================================ ACTIVITY ============================================================ -->
+<!-- ============================================================
+     PAGE: ACTIVITY
+     ============================================================ -->
 <section id="page-activity" class="page">
     <div class="section activity">
         <div class="section-container">
+
             <div class="section-header">
                 <span class="section-tag">Activity</span>
                 <h2>Events &amp; Certifications</h2>
                 <p>Conferences, seminars, showcases, and achievements</p>
             </div>
 
-            <div class="filter-bar">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="event">Events</button>
-                <button class="filter-btn" data-filter="cert">Certifications</button>
+            <!-- EVENTS -->
+            <h3 class="sub-section-title">
+                <i class="fas fa-calendar-alt"></i> Events
+            </h3>
+
+            <div class="activity-gallery">
+
+                <div class="activity-item" onclick="openCertificate('https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/AUST%20Poster%20Presentation-2.jpeg')">
+                    <img src="https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/AUST%20Poster%20Presentation-2.jpeg" alt="AUST Poster Presentation 2" loading="lazy" />
+                    <span class="activity-caption">AUST Poster Presentation 2</span>
+                </div>
+
+                <div class="activity-item" onclick="openCertificate('https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/AUST%20Poster%20Presentation.jpeg')">
+                    <img src="https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/AUST%20Poster%20Presentation.jpeg" alt="AUST Poster Presentation" loading="lazy" />
+                    <span class="activity-caption">AUST Poster Presentation</span>
+                </div>
+
+                <div class="activity-item" onclick="openCertificate('https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/EWU%20project%20Showcase.jpeg')">
+                    <img src="https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/EWU%20project%20Showcase.jpeg" alt="EWU Project Showcase" loading="lazy" />
+                    <span class="activity-caption">EWU Project Showcase</span>
+                </div>
+
+                <div class="activity-item" onclick="openCertificate('https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/EWU%20project%20Showcase2.jpeg')">
+                    <img src="https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/EWU%20project%20Showcase2.jpeg" alt="EWU Project Showcase 2" loading="lazy" />
+                    <span class="activity-caption">EWU Project Showcase 2</span>
+                </div>
+
+                <div class="activity-item" onclick="openCertificate('https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/IEEE%20GalaNight.jpeg')">
+                    <img src="https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/IEEE%20GalaNight.jpeg" alt="IEEE Gala Night" loading="lazy" />
+                    <span class="activity-caption">IEEE Gala Night</span>
+                </div>
+
+                <div class="activity-item" onclick="openCertificate('https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/IEEE%20networking%20meetup%20UIU-2.jpeg')">
+                    <img src="https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/IEEE%20networking%20meetup%20UIU-2.jpeg" alt="IEEE Networking Meetup UIU 2" loading="lazy" />
+                    <span class="activity-caption">IEEE Networking Meetup UIU 2</span>
+                </div>
+
+                <div class="activity-item" onclick="openCertificate('https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/IEEE%20networking%20meetup%20UIU.jpeg')">
+                    <img src="https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/IEEE%20networking%20meetup%20UIU.jpeg" alt="IEEE Networking Meetup UIU" loading="lazy" />
+                    <span class="activity-caption">IEEE Networking Meetup UIU</span>
+                </div>
+
+                <div class="activity-item" onclick="openCertificate('https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/IEEE%20networking%20meetup%20UIU3.jpeg')">
+                    <img src="https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/IEEE%20networking%20meetup%20UIU3.jpeg" alt="IEEE Networking Meetup UIU 3" loading="lazy" />
+                    <span class="activity-caption">IEEE Networking Meetup UIU 3</span>
+                </div>
+
+                <div class="activity-item" onclick="openCertificate('https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/IUT%20Research%20Presentaion.jpeg')">
+                    <img src="https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/IUT%20Research%20Presentaion.jpeg" alt="IUT Research Presentation" loading="lazy" />
+                    <span class="activity-caption">IUT Research Presentation</span>
+                </div>
+
+                <div class="activity-item" onclick="openCertificate('https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/IUT%20Research%20Presentaion2.jpeg')">
+                    <img src="https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/IUT%20Research%20Presentaion2.jpeg" alt="IUT Research Presentation 2" loading="lazy" />
+                    <span class="activity-caption">IUT Research Presentation 2</span>
+                </div>
+
+                <div class="activity-item" onclick="openCertificate('https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/IUT%20Research%20Presentaion3.jpeg')">
+                    <img src="https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/IUT%20Research%20Presentaion3.jpeg" alt="IUT Research Presentation 3" loading="lazy" />
+                    <span class="activity-caption">IUT Research Presentation 3</span>
+                </div>
+
+                <div class="activity-item" onclick="openCertificate('https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/Java%20Conf.jpeg')">
+                    <img src="https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/Java%20Conf.jpeg" alt="Java Conference" loading="lazy" />
+                    <span class="activity-caption">Java Conference</span>
+                </div>
+
+                <div class="activity-item" onclick="openCertificate('https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/Java%20Conf2.jpeg')">
+                    <img src="https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/Java%20Conf2.jpeg" alt="Java Conference 2" loading="lazy" />
+                    <span class="activity-caption">Java Conference 2</span>
+                </div>
+
+                <div class="activity-item" onclick="openCertificate('https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/Physics%20Poster%20Presentation.jpeg')">
+                    <img src="https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/Physics%20Poster%20Presentation.jpeg" alt="Physics Poster Presentation" loading="lazy" />
+                    <span class="activity-caption">Physics Poster Presentation</span>
+                </div>
+
+                <div class="activity-item" onclick="openCertificate('https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/Sheraton%20Event.jpeg')">
+                    <img src="https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/Sheraton%20Event.jpeg" alt="Sheraton Event" loading="lazy" />
+                    <span class="activity-caption">Sheraton Event</span>
+                </div>
+
+                <div class="activity-item" onclick="openCertificate('https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/Uni%20Boshonta%20Boron.jpeg')">
+                    <img src="https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/Uni%20Boshonta%20Boron.jpeg" alt="University Boshonta Boron" loading="lazy" />
+                    <span class="activity-caption">University Boshonta Boron</span>
+                </div>
+
+                <div class="activity-item" onclick="openCertificate('https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/Uni%20Event.jpeg')">
+                    <img src="https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/Uni%20Event.jpeg" alt="University Event" loading="lazy" />
+                    <span class="activity-caption">University Event</span>
+                </div>
+
+                <div class="activity-item" onclick="openCertificate('https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/University%20Google%20event.jpeg')">
+                    <img src="https://raw.githubusercontent.com/afrin2326/E-portal-/main/Event%20Photos/University%20Google%20event.jpeg" alt="University Google Event" loading="lazy" />
+                    <span class="activity-caption">University Google Event</span>
+                </div>
+
             </div>
 
-            <div class="activity-gallery" id="activityGrid"></div>
+            <!-- CERTIFICATIONS -->
+            <h3 class="sub-section-title" style="margin-top: 60px;">
+                <i class="fas fa-certificate"></i> Certifications
+            </h3>
+
+            <div class="activity-gallery">
+
+                <div class="activity-item" onclick="openCertificate('https://raw.githubusercontent.com/afrin2326/E-portal-/main/Certificate/CCNA%20Intro%20to%20Computer%20Networking.jpeg')">
+                    <img src="https://raw.githubusercontent.com/afrin2326/E-portal-/main/Certificate/CCNA%20Intro%20to%20Computer%20Networking.jpeg" alt="CCNA Intro to Computer Networking" loading="lazy" />
+                    <span class="activity-caption">CCNA Intro to Computer Networking</span>
+                </div>
+
+                <div class="activity-item" onclick="openCertificate('https://raw.githubusercontent.com/afrin2326/E-portal-/main/Certificate/Ieee%20Computer%20Socity.png')">
+                    <img src="https://raw.githubusercontent.com/afrin2326/E-portal-/main/Certificate/Ieee%20Computer%20Socity.png" alt="IEEE Computer Society" loading="lazy" />
+                    <span class="activity-caption">IEEE Computer Society</span>
+                </div>
+
+                <div class="activity-item" onclick="openCertificate('https://raw.githubusercontent.com/afrin2326/E-portal-/main/Certificate/Ieee%20Woman%20In%20Engineering.png')">
+                    <img src="https://raw.githubusercontent.com/afrin2326/E-portal-/main/Certificate/Ieee%20Woman%20In%20Engineering.png" alt="IEEE Women in Engineering" loading="lazy" />
+                    <span class="activity-caption">IEEE Women in Engineering</span>
+                </div>
+
+                <div class="activity-item" onclick="openCertificate('https://raw.githubusercontent.com/afrin2326/E-portal-/main/Certificate/Ieee%20Young%20Professionals%20Networking%20meetup%20.jpeg')">
+                    <img src="https://raw.githubusercontent.com/afrin2326/E-portal-/main/Certificate/Ieee%20Young%20Professionals%20Networking%20meetup%20.jpeg" alt="IEEE Young Professionals Networking Meetup" loading="lazy" />
+                    <span class="activity-caption">IEEE Young Professionals Networking Meetup</span>
+                </div>
+
+                <div class="activity-item" onclick="openCertificate('https://raw.githubusercontent.com/afrin2326/E-portal-/main/Certificate/Ieee%20Young%20Professionals.png')">
+                    <img src="https://raw.githubusercontent.com/afrin2326/E-portal-/main/Certificate/Ieee%20Young%20Professionals.png" alt="IEEE Young Professionals" loading="lazy" />
+                    <span class="activity-caption">IEEE Young Professionals</span>
+                </div>
+
+                <div class="activity-item" onclick="openCertificate('https://raw.githubusercontent.com/afrin2326/E-portal-/main/Certificate/Ieee%20member%20ship%20and%20subscription.png')">
+                    <img src="https://raw.githubusercontent.com/afrin2326/E-portal-/main/Certificate/Ieee%20member%20ship%20and%20subscription.png" alt="IEEE Membership and Subscription" loading="lazy" />
+                    <span class="activity-caption">IEEE Membership &amp; Subscription</span>
+                </div>
+
+                <div class="activity-item" onclick="openCertificate('https://raw.githubusercontent.com/afrin2326/E-portal-/main/Certificate/NeuroFlight%20Lab.jpeg')">
+                    <img src="https://raw.githubusercontent.com/afrin2326/E-portal-/main/Certificate/NeuroFlight%20Lab.jpeg" alt="NeuroFlight Lab" loading="lazy" />
+                    <span class="activity-caption">NeuroFlight Lab</span>
+                </div>
+
+                <div class="activity-item" onclick="openCertificate('https://raw.githubusercontent.com/afrin2326/E-portal-/main/Certificate/Poster%20Presentation%20IEEE%20WIE.jpeg')">
+                    <img src="https://raw.githubusercontent.com/afrin2326/E-portal-/main/Certificate/Poster%20Presentation%20IEEE%20WIE.jpeg" alt="Poster Presentation IEEE WIE" loading="lazy" />
+                    <span class="activity-caption">Poster Presentation IEEE WIE</span>
+                </div>
+
+                <div class="activity-item" onclick="openCertificate('https://raw.githubusercontent.com/afrin2326/E-portal-/main/Certificate/Spring%20Boot%20from%20Smart%20Programming.jpeg')">
+                    <img src="https://raw.githubusercontent.com/afrin2326/E-portal-/main/Certificate/Spring%20Boot%20from%20Smart%20Programming.jpeg" alt="Spring Boot from Smart Programming" loading="lazy" />
+                    <span class="activity-caption">Spring Boot — Smart Programming</span>
+                </div>
+
+            </div>
+
         </div>
     </div>
 </section>
 
 
-<!-- ============================================================ BLOG ============================================================ -->
+<!-- ============================================================
+     PAGE: BLOG
+     ============================================================ -->
 <section id="page-blog" class="page">
     <div class="section blog" style="background:#F8F9FC;">
         <div class="section-container">
+
             <div class="section-header">
                 <span class="section-tag">Personal Blog</span>
                 <h2>My Learning Journey</h2>
                 <p>Day by day updates on my research, learning, and experiences</p>
             </div>
-            <div class="blog-grid" id="blogGrid"></div>
+
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <div class="blog-date">March 15, 2026</div>
+                    <h3>Exploring Transformer Models for Bengali NLP</h3>
+                    <p>Today I started fine-tuning BanglaBERT for sentiment analysis. The initial results are promising!</p>
+                    <a href="#" class="blog-readmore">Read More →</a>
+                </div>
+
+                <div class="blog-card">
+                    <div class="blog-date">March 12, 2026</div>
+                    <h3>Building My First Spring Boot API</h3>
+                    <p>Successfully deployed a REST API with Spring Boot. Next step: connecting it with my ML models.</p>
+                    <a href="#" class="blog-readmore">Read More →</a>
+                </div>
+
+                <div class="blog-card">
+                    <div class="blog-date">March 10, 2026</div>
+                    <h3>Paper Submitted to Conference!</h3>
+                    <p>My research paper on Explainable AI has been submitted. Fingers crossed for acceptance!</p>
+                    <a href="#" class="blog-readmore">Read More →</a>
+                </div>
+
+                <div class="blog-card">
+                    <div class="blog-date">March 8, 2026</div>
+                    <h3>Started Learning MLOps</h3>
+                    <p>Learning how to deploy, monitor, and maintain ML models in production environments.</p>
+                    <a href="#" class="blog-readmore">Read More →</a>
+                </div>
+
+                <div class="blog-card">
+                    <div class="blog-date">March 5, 2026</div>
+                    <h3>Deep Learning Course Completed</h3>
+                    <p>Finished a comprehensive course on Deep Learning. Feeling more confident about building complex architectures.</p>
+                    <a href="#" class="blog-readmore">Read More →</a>
+                </div>
+
+                <div class="blog-card">
+                    <div class="blog-date">March 1, 2026</div>
+                    <h3>New Project: Stock Price Prediction</h3>
+                    <p>Started working on an LSTM-based model to predict stock market trends.</p>
+                    <a href="#" class="blog-readmore">Read More →</a>
+                </div>
+            </div>
+
         </div>
     </div>
 </section>
 
 
-<!-- ============================================================ CONTACT ============================================================ -->
+<!-- ============================================================
+     PAGE: CONTACT
+     ============================================================ -->
 <section id="page-contact" class="page">
     <div class="section contact">
         <div class="section-container">
+
             <div class="section-header">
                 <span class="section-tag">Contact</span>
                 <h2>Let's Connect</h2>
                 <p>Open to opportunities, collaborations, and research discussions</p>
             </div>
+
             <div class="contact-content">
                 <div class="contact-info">
-                    <div class="contact-item"><i class="fas fa-envelope"></i><span>afrinbinteamin23@gmail.com</span></div>
-                    <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Dhaka, Bangladesh</span></div>
-                    <div class="contact-item"><i class="fas fa-phone"></i><span>+880 1785296558</span></div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>afrinbinteamin23@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Dhaka, Bangladesh</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+880 1785296558</span>
+                    </div>
                 </div>
+
                 <div class="contact-social-links">
-                    <a href="https://github.com/afrin2326" target="_blank" rel="noopener noreferrer" class="social-link"><i class="fab fa-github"></i> GitHub</a>
-                    <a href="https://www.linkedin.com/in/afrin-binte-amin-48a52b417" target="_blank" rel="noopener noreferrer" class="social-link"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
-                    <a href="https://huggingface.co/afrin23" target="_blank" rel="noopener noreferrer" class="social-link"><i class="fas fa-robot"></i> Hugging Face</a>
-                    <a href="https://www.kaggle.com/afrinbinteamin" target="_blank" rel="noopener noreferrer" class="social-link"><i class="fab fa-kaggle"></i> Kaggle</a>
-                    <a href="mailto:afrinbinteamin23@gmail.com" class="social-link"><i class="fas fa-envelope"></i> Email</a>
+                    <a href="https://github.com/afrin2326" target="_blank" rel="noopener noreferrer" class="social-link">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                    <a href="https://www.linkedin.com/in/afrin-binte-amin-48a52b417" target="_blank" rel="noopener noreferrer" class="social-link">
+                        <i class="fab fa-linkedin-in"></i> LinkedIn
+                    </a>
+                    <a href="https://huggingface.co/afrin23" target="_blank" rel="noopener noreferrer" class="social-link">
+                        <i class="fas fa-robot"></i> Hugging Face
+                    </a>
+                    <a href="https://www.kaggle.com/afrinbinteamin" target="_blank" rel="noopener noreferrer" class="social-link">
+                        <i class="fab fa-kaggle"></i> Kaggle
+                    </a>
+                    <a href="mailto:afrinbinteamin23@gmail.com" class="social-link">
+                        <i class="fas fa-envelope"></i> Email
+                    </a>
                 </div>
             </div>
+
         </div>
     </div>
 </section>
 
 
-<!-- ============================================================ FOOTER ============================================================ -->
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
 <footer>
     <div class="footer-container">
         <p>&copy; 2026 Mst Afrin Binte Amin. Built with <i class="fas fa-heart"></i> for AI Research.</p>
@@ -583,277 +1430,33 @@ footer { background: var(--dark); color: #ccc; padding: 30px 0; text-align: cent
     </div>
 </footer>
 
-<!-- ============================================================ LIGHTBOX ============================================================ -->
-<div class="lightbox" id="lightbox">
-    <button class="lb-close" id="lbClose"><i class="fas fa-times"></i></button>
-    <button class="lb-prev" id="lbPrev"><i class="fas fa-chevron-left"></i></button>
-    <button class="lb-next" id="lbNext"><i class="fas fa-chevron-right"></i></button>
-    <img id="lbImg" src="" alt="" />
-    <div class="lb-caption" id="lbCaption"></div>
-</div>
 
-<button class="back-top" id="backTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
-
-
-<!-- ============================================================ DATA + JS ============================================================ -->
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
 <script>
-/* ==========================================================
-   EDIT ONLY THIS DATA OBJECT — everything renders from here
-   ========================================================== */
-const GH = "https://raw.githubusercontent.com/afrin2326/E-portal-/main";
-
-const DATA = {
-
-    /* ---------- SKILLS ---------- */
-    skills: [
-        "Machine Learning", "Deep Learning", "NLP", "Data Science",
-        "Python", "TensorFlow", "PyTorch", "Transformers",
-        "Java", "Spring Boot", "REST APIs", "SQL"
-    ],
-
-    /* ---------- PROJECTS ---------- */
-    projects: [
-        { name: "Core Java", icon: "fab fa-java", desc: "Core Java practice and foundational Java programs.", url: "https://github.com/afrin2326/Core-Java" },
-        { name: "Advance Java", icon: "fab fa-java", desc: "Advanced Java concepts, servlets, and enterprise patterns.", url: "https://github.com/afrin2326/Advance-Java" },
-        { name: "SQL", icon: "fas fa-database", desc: "SQL queries, database design, and schema practice.", url: "https://github.com/afrin2326/SQL" },
-        { name: "Machine Learning Code", icon: "fas fa-brain", desc: "Machine learning algorithms and experiments.", url: "https://github.com/afrin2326/Machine-Learning-code" },
-        { name: "Statistics", icon: "fas fa-chart-line", desc: "Statistical analysis and data exploration notebooks.", url: "https://github.com/afrin2326/Statistics" },
-        { name: "MedVQA-Bangla using NLP", icon: "fas fa-stethoscope", desc: "Medical Visual Question Answering system for Bangla language.", url: "https://github.com/afrin2326/MedVQA-Bangla-using-NLP" },
-        { name: "Education CRM Project", icon: "fas fa-school", desc: "CRM system for educational institutions with student management.", url: "https://github.com/afrin2326/Education-CRM-Project" },
-        { name: "GramDorpon-AI", icon: "fas fa-store", desc: "Platform for showcasing and promoting rural handicrafts.", url: "https://github.com/afrin2326/GramDorpon-AI" },
-        { name: "Animal Rescue and Aid Platform", icon: "fas fa-paw", desc: "Platform for reporting and coordinating animal rescue efforts.", url: "https://github.com/afrin2326/Animal-Rescue-and-Aid-Platform-" },
-        { name: "Analysis of World News Articles", icon: "fas fa-newspaper", desc: "NLP-based analysis of global news articles.", url: "https://github.com/afrin2326/Analysis-of-World-News-Articles" },
-        { name: "Scrapping Varsity Central Portal", icon: "fas fa-spider", desc: "Web scraping pipeline for a centralized university portal.", url: "https://github.com/afrin2326/Scrapping-Varsity-Central-Portal" },
-        { name: "Online Book Library System", icon: "fas fa-book", desc: "Online library management system for book lending.", url: "https://github.com/afrin2326/OnlineBookLibrarySystem" },
-        { name: "IOT", icon: "fas fa-microchip", desc: "IoT-based project implementations and experiments.", url: "https://github.com/afrin2326/IOT" },
-        { name: "ProbashiShield", icon: "fas fa-user-shield", desc: "AI-powered detection framework for expatriate welfare.", url: "https://github.com/afrin2326/ProbashiShield__A_Framework_for_AI_Powered_Detection" },
-        { name: "GitHub Profile", icon: "fab fa-github", desc: "Personal GitHub profile repository.", url: "https://github.com/afrin2326/afrin2326" },
-        { name: "E-Portal", icon: "fas fa-id-card", desc: "Electronic portal system for campus management.", url: "https://github.com/afrin2326/E-portal-" },
-        { name: "Climate Data Analysis", icon: "fas fa-cloud-sun", desc: "Climate data analysis and visualization.", url: "https://github.com/afrin2326/Climate-Data-Analysis" },
-        { name: "Deep Learning Code", icon: "fas fa-network-wired", desc: "Deep learning model implementations and experiments.", url: "https://github.com/afrin2326/Deep-Learning-code" },
-        { name: "Spring Framework Practice", icon: "fas fa-leaf", desc: "Spring Framework practice and small demos.", url: "https://github.com/afrin2326/Spring-Framework-Practice" },
-        { name: "Spring Boot Practice", icon: "fas fa-leaf", desc: "Spring Boot practice project with REST endpoints.", url: "https://github.com/afrin2326/Spring-Boot-Practice" },
-        { name: "Spring Boot JDBC Practice", icon: "fas fa-plug", desc: "JDBC integration practice in Spring Boot.", url: "https://github.com/afrin2326/Spring-Boot-JDBC-Practice" },
-        { name: "Spring Boot Data JPA", icon: "fas fa-database", desc: "Data JPA practice with entity relationships.", url: "https://github.com/afrin2326/Spring-Boot-Data-JPA" },
-        { name: "Spring Boot Thymeleaf", icon: "fas fa-file-code", desc: "Server-side rendering with Thymeleaf in Spring Boot.", url: "https://github.com/afrin2326/Spring-Boot-Thymeleaf" },
-        { name: "Spring Boot Security", icon: "fas fa-lock", desc: "Authentication and authorization with Spring Security.", url: "https://github.com/afrin2326/Spring-Boot-Security" },
-        { name: "Spring Boot Microservices", icon: "fas fa-cubes", desc: "Microservices architecture practice with Spring Boot.", url: "https://github.com/afrin2326/Spring-Boot-Microservices" },
-        { name: "TeaGuardian-AI", icon: "fas fa-leaf", desc: "AI-powered tea leaf quality detection and classification.", url: "https://github.com/afrin2326/TeaGuardian-AI" },
-        { name: "Bangla Sentiment Pro", icon: "fas fa-language", desc: "Sentiment analysis toolkit for Bangla text.", url: "https://github.com/afrin2326/Bangla-Sentiment-Pro" },
-        { name: "Bangla Relation Extraction System", icon: "fas fa-project-diagram", desc: "NLP system for extracting relationships from Bangla text.", url: "https://github.com/afrin2326/Bangla-Relation-Extraction-System" },
-        { name: "Electronic Waste Tracker", icon: "fas fa-recycle", desc: "Tracking and managing electronic waste recycling.", url: "https://github.com/afrin2326/Electronic-Waste-Tracker" },
-        { name: "Data Structures & Algorithms", icon: "fas fa-sitemap", desc: "Data structures and algorithms practice.", url: "https://github.com/afrin2326/Data-Structures-Algorithms" },
-        { name: "Natural Language Processing Code", icon: "fas fa-comment-dots", desc: "NLP algorithms and practice notebooks.", url: "https://github.com/afrin2326/Natural-Language-Processing-code" },
-        { name: "FastAPI Code", icon: "fas fa-bolt", desc: "FastAPI practice and API demos.", url: "https://github.com/afrin2326/FastAPI-code" },
-        { name: "PyTorch Deep Learning Practice", icon: "fas fa-fire", desc: "PyTorch deep learning experiments and practice.", url: "https://github.com/afrin2326/PyTorch-Deep-Learning-Practice" },
-        { name: "LaTeX Research Documentation", icon: "fas fa-file-alt", desc: "Research documentation templates in LaTeX.", url: "https://github.com/afrin2326/LaTeX-Research-Documentation" },
-        { name: "Legal Contract Validator", icon: "fas fa-gavel", desc: "Validation system for legal documents using NLP.", url: "https://github.com/afrin2326/Legal-Contract-Validator" },
-        { name: "Python Programming Practice", icon: "fab fa-python", desc: "Python programming practice and exercises.", url: "https://github.com/afrin2326/Python-Programming-Practice" },
-        { name: "Dengue Fever Prediction System", icon: "fas fa-virus", desc: "ML-based prediction system for dengue outbreaks.", url: "https://github.com/afrin2326/Dengue-Fever-Prediction-System" },
-        { name: "Smart Food Shelf Life Tracker", icon: "fas fa-utensils", desc: "AI system for predicting and tracking food shelf life.", url: "https://github.com/afrin2326/Smart-Food-Shelf-Life-Tracker" }
-    ],
-
-    /* ---------- RESEARCH (empty for now) ---------- */
-    research: [
-        // When ready, add items like:
-        // { title: "Explainable AI & Fairness", icon: "fas fa-shield-alt", desc: "...", status: "Submitted", statusColor: "#27AE60", statusBg: "rgba(46,204,113,0.1)" },
-    ],
-
-    /* ---------- ACTIVITY (events + certifications) ---------- */
-    activity: [
-        // EVENTS
-        { type: "event", title: "AUST Poster Presentation 2", img: `${GH}/Event%20Photos/AUST%20Poster%20Presentation-2.jpeg` },
-        { type: "event", title: "AUST Poster Presentation", img: `${GH}/Event%20Photos/AUST%20Poster%20Presentation.jpeg` },
-        { type: "event", title: "EWU Project Showcase", img: `${GH}/Event%20Photos/EWU%20project%20Showcase.jpeg` },
-        { type: "event", title: "EWU Project Showcase 2", img: `${GH}/Event%20Photos/EWU%20project%20Showcase2.jpeg` },
-        { type: "event", title: "IEEE Gala Night", img: `${GH}/Event%20Photos/IEEE%20GalaNight.jpeg` },
-        { type: "event", title: "IEEE Networking Meetup UIU 2", img: `${GH}/Event%20Photos/IEEE%20networking%20meetup%20UIU-2.jpeg` },
-        { type: "event", title: "IEEE Networking Meetup UIU", img: `${GH}/Event%20Photos/IEEE%20networking%20meetup%20UIU.jpeg` },
-        { type: "event", title: "IEEE Networking Meetup UIU 3", img: `${GH}/Event%20Photos/IEEE%20networking%20meetup%20UIU3.jpeg` },
-        { type: "event", title: "IUT Research Presentation", img: `${GH}/Event%20Photos/IUT%20Research%20Presentaion.jpeg` },
-        { type: "event", title: "IUT Research Presentation 2", img: `${GH}/Event%20Photos/IUT%20Research%20Presentaion2.jpeg` },
-        { type: "event", title: "IUT Research Presentation 3", img: `${GH}/Event%20Photos/IUT%20Research%20Presentaion3.jpeg` },
-        { type: "event", title: "Java Conference", img: `${GH}/Event%20Photos/Java%20Conf.jpeg` },
-        { type: "event", title: "Java Conference 2", img: `${GH}/Event%20Photos/Java%20Conf2.jpeg` },
-        { type: "event", title: "Physics Poster Presentation", img: `${GH}/Event%20Photos/Physics%20Poster%20Presentation.jpeg` },
-        { type: "event", title: "Sheraton Event", img: `${GH}/Event%20Photos/Sheraton%20Event.jpeg` },
-        { type: "event", title: "University Boshonta Boron", img: `${GH}/Event%20Photos/Uni%20Boshonta%20Boron.jpeg` },
-        { type: "event", title: "University Event", img: `${GH}/Event%20Photos/Uni%20Event.jpeg` },
-        { type: "event", title: "University Google Event", img: `${GH}/Event%20Photos/University%20Google%20event.jpeg` },
-
-        // CERTIFICATIONS
-        { type: "cert", title: "CCNA Intro to Computer Networking", img: `${GH}/Certificate/CCNA%20Intro%20to%20Computer%20Networking.jpeg` },
-        { type: "cert", title: "IEEE Computer Society", img: `${GH}/Certificate/Ieee%20Computer%20Socity.png` },
-        { type: "cert", title: "IEEE Women in Engineering", img: `${GH}/Certificate/Ieee%20Woman%20In%20Engineering.png` },
-        { type: "cert", title: "IEEE Young Professionals Networking Meetup", img: `${GH}/Certificate/Ieee%20Young%20Professionals%20Networking%20meetup%20.jpeg` },
-        { type: "cert", title: "IEEE Young Professionals", img: `${GH}/Certificate/Ieee%20Young%20Professionals.png` },
-        { type: "cert", title: "IEEE Membership & Subscription", img: `${GH}/Certificate/Ieee%20member%20ship%20and%20subscription.png` },
-        { type: "cert", title: "NeuroFlight Lab", img: `${GH}/Certificate/NeuroFlight%20Lab.jpeg` },
-        { type: "cert", title: "Poster Presentation IEEE WIE", img: `${GH}/Certificate/Poster%20Presentation%20IEEE%20WIE.jpeg` },
-        { type: "cert", title: "Spring Boot — Smart Programming", img: `${GH}/Certificate/Spring%20Boot%20from%20Smart%20Programming.jpeg` }
-    ],
-
-    /* ---------- BLOG ---------- */
-    blog: [
-        { date: "March 15, 2026", title: "Exploring Transformer Models for Bengali NLP", desc: "Today I started fine-tuning BanglaBERT for sentiment analysis. The initial results are promising!" },
-        { date: "March 12, 2026", title: "Building My First Spring Boot API", desc: "Successfully deployed a REST API with Spring Boot. Next step: connecting it with my ML models." },
-        { date: "March 10, 2026", title: "Paper Submitted to Conference!", desc: "My research paper on Explainable AI has been submitted. Fingers crossed for acceptance!" },
-        { date: "March 8, 2026", title: "Started Learning MLOps", desc: "Learning how to deploy, monitor, and maintain ML models in production environments." },
-        { date: "March 5, 2026", title: "Deep Learning Course Completed", desc: "Finished a comprehensive course on Deep Learning. Feeling more confident about building complex architectures." },
-        { date: "March 1, 2026", title: "New Project: Stock Price Prediction", desc: "Started working on an LSTM-based model to predict stock market trends." }
-    ]
-};
-
-
-/* ==========================================================
-   RENDERERS
-   ========================================================== */
-
-/* -------- Skills -------- */
-const skillsGrid = document.getElementById('skillsGrid');
-DATA.skills.forEach(s => {
-    const el = document.createElement('span');
-    el.className = 'skill-tag';
-    el.textContent = s;
-    skillsGrid.appendChild(el);
-});
-
-/* -------- Projects -------- */
-const projectsGrid = document.getElementById('projectsGrid');
-let filteredProjects = [...DATA.projects];
-
-function renderProjects(list) {
-    projectsGrid.innerHTML = '';
-    if (list.length === 0) {
-        projectsGrid.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:#888;">No projects match your search.</p>';
-        return;
-    }
-    list.forEach(p => {
-        const card = document.createElement('div');
-        card.className = 'research-card reveal';
-        card.innerHTML = `
-            <div class="card-icon"><i class="${p.icon}"></i></div>
-            <h3>${p.name}</h3>
-            <p>${p.desc}</p>
-            <a href="${p.url}" class="project-link" target="_blank" rel="noopener noreferrer">
-                <i class="fas fa-link"></i> Source Code
-            </a>
-        `;
-        projectsGrid.appendChild(card);
-    });
-    observeReveals();
-}
-renderProjects(filteredProjects);
-
-/* Live search */
-document.getElementById('projectSearch').addEventListener('input', function (e) {
-    const q = e.target.value.toLowerCase().trim();
-    const list = DATA.projects.filter(p =>
-        p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)
-    );
-    renderProjects(list);
-});
-
-/* -------- Research -------- */
-const researchGrid = document.getElementById('researchGrid');
-function renderResearch() {
-    researchGrid.innerHTML = '';
-    if (DATA.research.length === 0) {
-        researchGrid.innerHTML = `
-            <div class="research-card" style="opacity:0.7;">
-                <div class="card-icon"><i class="fas fa-hourglass-half"></i></div>
-                <h3>Research Coming Soon</h3>
-                <p>Research publications and ongoing work will be listed here shortly.</p>
-            </div>`;
-        return;
-    }
-    DATA.research.forEach(r => {
-        const card = document.createElement('div');
-        card.className = 'research-card reveal';
-        card.innerHTML = `
-            <div class="card-icon"><i class="${r.icon}"></i></div>
-            <h3>${r.title}</h3>
-            <p>${r.desc}</p>
-            ${r.status ? `<span class="research-status" style="background:${r.statusBg}; color:${r.statusColor}; display:inline-block; padding:4px 12px; border-radius:20px; font-size:0.72rem; font-weight:600; align-self:flex-start;">${r.status}</span>` : ''}
-        `;
-        researchGrid.appendChild(card);
-    });
-    observeReveals();
-}
-renderResearch();
-
-/* -------- Activity -------- */
-const activityGrid = document.getElementById('activityGrid');
-let activityFilter = 'all';
-
-function renderActivity() {
-    activityGrid.innerHTML = '';
-    const list = DATA.activity.filter(a => activityFilter === 'all' || a.type === activityFilter);
-    list.forEach((a, i) => {
-        const el = document.createElement('div');
-        el.className = 'activity-item reveal';
-        el.dataset.index = DATA.activity.indexOf(a);
-        el.innerHTML = `
-            <img src="${a.img}" alt="${a.title}" loading="lazy" />
-            <span class="activity-caption">${a.title}</span>
-        `;
-        el.addEventListener('click', () => openLightbox(el.dataset.index));
-        activityGrid.appendChild(el);
-    });
-    observeReveals();
-}
-renderActivity();
-
-/* Filter buttons */
-document.querySelectorAll('.filter-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activityFilter = btn.dataset.filter;
-        renderActivity();
-    });
-});
-
-/* -------- Blog -------- */
-const blogGrid = document.getElementById('blogGrid');
-DATA.blog.forEach(b => {
-    const card = document.createElement('div');
-    card.className = 'blog-card reveal';
-    card.innerHTML = `
-        <div class="blog-date">${b.date}</div>
-        <h3>${b.title}</h3>
-        <p>${b.desc}</p>
-        <a href="#" class="blog-readmore">Read More →</a>
-    `;
-    blogGrid.appendChild(card);
-});
-
-
-/* ==========================================================
-   PAGE SWITCHING
-   ========================================================== */
+/* ---------- PAGE SWITCHING ---------- */
 (function () {
     const links = document.querySelectorAll('[data-page]');
     const pages = document.querySelectorAll('.page');
     const navLinks = document.querySelectorAll('.nav-links a');
-    const navMenu = document.getElementById('navLinks');
 
     function showPage(name) {
-        pages.forEach(p => p.classList.remove('active'));
+        pages.forEach(function (p) {
+            p.classList.remove('active');
+        });
         const target = document.getElementById('page-' + name);
         if (target) target.classList.add('active');
 
-        navLinks.forEach(a => {
+        navLinks.forEach(function (a) {
             a.classList.remove('active');
             if (a.getAttribute('data-page') === name) a.classList.add('active');
         });
 
-        if (navMenu) navMenu.classList.remove('open');
         window.scrollTo({ top: 0, behavior: 'instant' });
-        observeReveals();
     }
 
-    links.forEach(link => {
+    links.forEach(function (link) {
         link.addEventListener('click', function (e) {
             const page = this.getAttribute('data-page');
             if (!page) return;
@@ -863,117 +1466,14 @@ DATA.blog.forEach(b => {
     });
 })();
 
-/* Hamburger */
-document.getElementById('hamburger').addEventListener('click', () => {
-    document.getElementById('navLinks').classList.toggle('open');
-});
-
-
-/* ==========================================================
-   LIGHTBOX
-   ========================================================== */
-const lightbox = document.getElementById('lightbox');
-const lbImg = document.getElementById('lbImg');
-const lbCaption = document.getElementById('lbCaption');
-let currentLbIndex = 0;
-
-function getVisibleActivity() {
-    return DATA.activity.filter(a => activityFilter === 'all' || a.type === activityFilter);
-}
-
-function openLightbox(index) {
-    currentLbIndex = parseInt(index);
-    updateLightbox();
-    lightbox.classList.add('open');
-    document.body.style.overflow = 'hidden';
-}
-
-function updateLightbox() {
-    const item = DATA.activity[currentLbIndex];
-    if (!item) return;
-    lbImg.src = item.img;
-    lbImg.alt = item.title;
-    lbCaption.textContent = item.title;
-}
-
-function closeLightbox() {
-    lightbox.classList.remove('open');
-    document.body.style.overflow = '';
-}
-
-function navLightbox(dir) {
-    const visible = getVisibleActivity();
-    let pos = visible.findIndex(a => DATA.activity.indexOf(a) === currentLbIndex);
-    pos = (pos + dir + visible.length) % visible.length;
-    currentLbIndex = DATA.activity.indexOf(visible[pos]);
-    updateLightbox();
-}
-
-document.getElementById('lbClose').addEventListener('click', closeLightbox);
-document.getElementById('lbPrev').addEventListener('click', () => navLightbox(-1));
-document.getElementById('lbNext').addEventListener('click', () => navLightbox(1));
-lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
-
-document.addEventListener('keydown', e => {
-    if (!lightbox.classList.contains('open')) return;
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowLeft') navLightbox(-1);
-    if (e.key === 'ArrowRight') navLightbox(1);
-});
-
-
-/* ==========================================================
-   TYPING ANIMATION
-   ========================================================== */
-const typeWords = ["Enthusiast", "Researcher", "Engineer", "Learner"];
-const typedEl = document.getElementById('typed');
-let twIndex = 0, chIndex = 0, deleting = false;
-
-function typeLoop() {
-    const word = typeWords[twIndex];
-    if (!deleting) {
-        typedEl.textContent = word.substring(0, chIndex + 1);
-        chIndex++;
-        if (chIndex === word.length) {
-            deleting = true;
-            setTimeout(typeLoop, 1800);
-            return;
-        }
+/* ---------- OPEN IMAGE ---------- */
+function openCertificate(imageUrl) {
+    if (imageUrl.startsWith('http')) {
+        window.open(imageUrl, '_blank', 'noopener,noreferrer');
     } else {
-        typedEl.textContent = word.substring(0, chIndex - 1);
-        chIndex--;
-        if (chIndex === 0) {
-            deleting = false;
-            twIndex = (twIndex + 1) % typeWords.length;
-        }
+        window.open(imageUrl + '?v=' + Date.now(), '_blank', 'noopener,noreferrer');
     }
-    setTimeout(typeLoop, deleting ? 50 : 110);
 }
-typeLoop();
-
-
-/* ==========================================================
-   SCROLL REVEAL + BACK TO TOP
-   ========================================================== */
-const io = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-        if (en.isIntersecting) {
-            en.target.classList.add('visible');
-            io.unobserve(en.target);
-        }
-    });
-}, { threshold: 0.1 });
-
-function observeReveals() {
-    document.querySelectorAll('.reveal:not(.visible)').forEach(el => io.observe(el));
-}
-observeReveals();
-
-const backTop = document.getElementById('backTop');
-window.addEventListener('scroll', () => {
-    backTop.classList.toggle('show', window.scrollY > 400);
-});
-backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 </script>
 
 </body>
